@@ -1,0 +1,14 @@
+# windows-mcp server config.
+# setup-windows-mcp.ps1 generates the real file with a random auth_key.
+# Place at: %USERPROFILE%\.windows-mcp\config.toml
+
+[server]
+transport = "sse"
+host = "0.0.0.0"
+port = 8000
+auth_key = "change-me-to-a-random-hex-string"
+
+[security]
+# Only allow the host machine (plus loopback) to talk to the server.
+# 192.0.2.10 is a documentation-only example address - replace it.
+ip_allowlist = ["192.0.2.10/32", "127.0.0.1/32"]

@@ -1,0 +1,35 @@
+# vm-cracker - .vmx hardening keys
+# Power the VM off, append the block below to your .vmx, then power on.
+# Lines starting with # are comments; delete or edit the example values.
+
+# --- core: hide the hypervisor from guest-visible surfaces ---
+monitor_control.restrict_backdoor = "TRUE"
+hypervisor.cpuid.v0 = "FALSE"
+monitor_control.virtual_rdtsc = "FALSE"
+smbios.reflectHost = "TRUE"
+smbios.noOEMStrings = "TRUE"
+smbios.noUUID = "TRUE"
+board-id.reflectHost = "TRUE"
+hw.model.reflectHost = "TRUE"
+serialNumber.reflectHost = "TRUE"
+mce.enable = "TRUE"
+vhu.enable = "TRUE"
+isolation.tools.getPtrLocation.disable = "TRUE"
+isolation.tools.setPtrLocation.disable = "TRUE"
+isolation.tools.setVersion.disable = "TRUE"
+isolation.tools.getVersion.disable = "TRUE"
+isolation.tools.hgfs.disable = "TRUE"
+
+# --- optional: make guest-visible identity values non-default ---
+# Replace with your own random values before use.
+uuid.bios = "12 34 56 78 9a bc de f0-11 22 33 44 55 66 77 88"
+ethernet0.addressType = "static"
+ethernet0.address = "00:1B:21:3C:4D:5E"
+ethernet1.present = "FALSE"
+ethernet1.pciSlotNumber = "-1"
+
+# NOT effective (tested): nvme0.model / nvme0.serialNumber / nvme0.serial
+#   The NVMe controller does not use these keys for the device descriptor.
+#   Use host\patch_vmware_vmx.py instead.
+# NOT effective (tested): smbios.reflectHost.subtypes = "TRUE"
+#   It can blank out the SMBIOS table entirely.

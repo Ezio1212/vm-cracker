@@ -1,0 +1,13 @@
+*.bak
+*.bak_*
+*.zip
+*.sys
+*.pdb
+*.obj
+*.log
+guest/HypervisorHide/build/
+guest/HypervisorHide/capstone/
+__pycache__/
+*.pyc
+host/vm-bridge/dynamic_vms.json
+host/vm-bridge/pki/
